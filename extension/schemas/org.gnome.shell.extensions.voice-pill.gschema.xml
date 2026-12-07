@@ -1,0 +1,9 @@
+<schemalist>
+  <schema id="org.gnome.shell.extensions.voice-pill" path="/org/gnome/shell/extensions/voice-pill/">
+    <key name="toggle-recording" type="as"><default>['Home']</default><summary>Hold to record and release to transcribe</summary></key>
+    <key name="cancel-recording" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;Escape']</default><summary>Cancel dictation</summary></key>
+    <key name="cleanup-enabled" type="b"><default>true</default><summary>Clean transcripts through OpenRouter when a key is available</summary></key>
+    <key name="cleanup-model" type="s"><default>'google/gemini-3.5-flash-lite'</default><summary>OpenRouter model</summary></key>
+    <key name="cleanup-prompt" type="s"><default>''</default><summary>Custom cleanup instructions</summary></key>
+  </schema>
+</schemalist>

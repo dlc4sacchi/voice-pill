@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+gschemas.compiled
+
+# Local credentials and environment files
+.env
+.env.*
+*.env
+openrouter-api-key*
+gemini-api-key*
+auth.json
+*.pem
+*.key
+secrets/
+
+# Local review recordings and generated extension bundles
+/review/
+*.shell-extension.zip

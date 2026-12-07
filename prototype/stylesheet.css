@@ -1,0 +1,14 @@
+.voice-pill {
+    background-color: rgba(32, 32, 35, 0.98);
+    color: #f5f4f2;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    height: 38px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.21);
+}
+.voice-row { spacing: 9px; }
+.voice-label { font-size: 10pt; font-weight: 500; }
+.voice-glyph { color: #d6d5d4; }
+.voice-recording { color: #ffad99; }
+.voice-bars { spacing: 3px; }
+.voice-bar { width: 3px; height: 18px; border-radius: 2px; background-color: #faf8f4; }

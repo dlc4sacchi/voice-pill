@@ -1,0 +1,1 @@
+{"uuid":"voice-pill@local","name":"Voice Pill","description":"Dictate into the focused window with a native GNOME Shell waveform.","shell-version":["51"],"version":3,"settings-schema":"org.gnome.shell.extensions.voice-pill"}
