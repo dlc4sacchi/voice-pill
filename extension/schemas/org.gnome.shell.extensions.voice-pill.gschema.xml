@@ -2,6 +2,13 @@
   <schema id="org.gnome.shell.extensions.voice-pill" path="/org/gnome/shell/extensions/voice-pill/">
     <key name="toggle-recording" type="as"><default>['Home']</default><summary>Hold to record and release to transcribe</summary></key>
     <key name="cancel-recording" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;Escape']</default><summary>Cancel dictation</summary></key>
+    <key name="microphone" type="s"><default>''</default><summary>PipeWire input node name, or empty for the system default</summary></key>
+    <key name="mute-playback" type="b"><default>false</default><summary>Mute the default output while recording</summary></key>
+    <key name="transcription-provider" type="s"><choices><choice value="chatgpt"/><choice value="openrouter"/><choice value="custom"/></choices><default>'chatgpt'</default><summary>Service that transcribes microphone audio</summary></key>
+    <key name="openrouter-transcription-model" type="s"><default>'google/gemini-3.5-transcribe'</default><summary>OpenRouter transcription model</summary></key>
+    <key name="openrouter-other-model" type="s"><default>''</default><summary>Additional OpenRouter speech-to-text model ID</summary></key>
+    <key name="custom-transcription-url" type="s"><default>''</default><summary>Custom OpenAI-compatible transcription URL</summary></key>
+    <key name="custom-transcription-model" type="s"><default>''</default><summary>Custom endpoint model name</summary></key>
     <key name="cleanup-enabled" type="b"><default>true</default><summary>Clean transcripts through OpenRouter when a key is available</summary></key>
     <key name="cleanup-model" type="s"><default>'google/gemini-3.5-flash-lite'</default><summary>OpenRouter model</summary></key>
     <key name="cleanup-prompt" type="s"><default>''</default><summary>Custom cleanup instructions</summary></key>

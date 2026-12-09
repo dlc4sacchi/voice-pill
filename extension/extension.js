@@ -6,9 +6,11 @@ import Shell from 'gi://Shell';
 import St from 'gi://St';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {getMixerControl} from 'resource:///org/gnome/shell/ui/status/volume.js';
 import {Pill} from './pill.js';
 
-const errors = new Set(['empty', 'microphone', 'auth', 'network', 'service']);
+const errors = new Set(['empty', 'microphone', 'auth', 'network', 'service',
+    'openrouter-auth', 'openrouter-credit', 'openrouter-model', 'rate-limit', 'custom-auth', 'custom-config']);
 const modifiers = Clutter.ModifierType.CONTROL_MASK | Clutter.ModifierType.MOD1_MASK |
     Clutter.ModifierType.SUPER_MASK | Clutter.ModifierType.MOD4_MASK | Clutter.ModifierType.SHIFT_MASK;
 
@@ -31,6 +33,7 @@ export default class VoicePill extends Extension {
         this.released = global.display.connect('accelerator-deactivated', (_display, action) => {
             if (action !== this.action || !this.session || this.session.stopping) return;
             this.session.stopping = true;
+            this.restorePlayback(this.session);
             this.pill.show('transcribing');
             this.sendStop(this.session);
         });
@@ -48,6 +51,13 @@ export default class VoicePill extends Extension {
             const launcher = new Gio.SubprocessLauncher({
                 flags: Gio.SubprocessFlags.STDIN_PIPE | Gio.SubprocessFlags.STDOUT_PIPE,
             });
+            const model = this.settings.get_string('openrouter-transcription-model');
+            launcher.setenv('VOICE_PILL_PROVIDER', this.settings.get_string('transcription-provider'), true);
+            launcher.setenv('VOICE_PILL_TRANSCRIPTION_MODEL', model === 'other' ?
+                this.settings.get_string('openrouter-other-model') : model, true);
+            launcher.setenv('VOICE_PILL_CUSTOM_URL', this.settings.get_string('custom-transcription-url'), true);
+            launcher.setenv('VOICE_PILL_CUSTOM_MODEL', this.settings.get_string('custom-transcription-model'), true);
+            launcher.setenv('VOICE_PILL_MICROPHONE', this.settings.get_string('microphone'), true);
             launcher.setenv('VOICE_PILL_CLEANUP', this.settings.get_boolean('cleanup-enabled') ? '1' : '0', true);
             launcher.setenv('VOICE_PILL_MODEL', this.settings.get_string('cleanup-model'), true);
             launcher.setenv('VOICE_PILL_PROMPT', this.settings.get_string('cleanup-prompt'), true);
@@ -80,12 +90,16 @@ export default class VoicePill extends Extension {
                 const event = JSON.parse(line);
                 switch (event.type) {
                 case 'ready':
-                    if (!session.stopping) this.pill.show('listening');
+                    if (!session.stopping) {
+                        this.mutePlayback(session);
+                        this.pill.show('listening');
+                    }
                     break;
                 case 'level':
                     if (!session.stopping && Number.isFinite(event.level)) this.pill.level(event.level);
                     break;
                 case 'transcribing':
+                    this.restorePlayback(session);
                     if (!session.stopping) this.pill.show('transcribing');
                     session.stopping = true;
                     break;
@@ -153,9 +167,23 @@ export default class VoicePill extends Extension {
             this.keyboard.notify_keyval(GLib.get_monotonic_time(), key, Clutter.KeyState.RELEASED);
     }
 
+    mutePlayback(session) {
+        if (!this.settings.get_boolean('mute-playback')) return;
+        const output = getMixerControl().get_default_sink();
+        if (output && !output.is_muted && output.change_is_muted(true))
+            session.mutedOutput = output;
+    }
+
+    restorePlayback(session) {
+        const output = session.mutedOutput;
+        session.mutedOutput = null;
+        output?.change_is_muted(false);
+    }
+
     finish(session, state) {
         if (session !== this.session) return;
         this.session = null;
+        this.restorePlayback(session);
         if (session.focusSignal) global.display.disconnect(session.focusSignal);
         if (session.pasteTimer) GLib.source_remove(session.pasteTimer);
         session.cancellable.cancel();

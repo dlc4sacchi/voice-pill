@@ -15,6 +15,12 @@ const states = {
     empty: ['audio-input-microphone-symbolic', 'No speech heard'],
     microphone: ['microphone-disabled-symbolic', 'Check microphone'],
     auth: ['dialog-password-symbolic', 'Sign in to Codex'],
+    'openrouter-auth': ['dialog-password-symbolic', 'Check OpenRouter key'],
+    'openrouter-credit': ['dialog-warning-symbolic', 'Check OpenRouter credits'],
+    'openrouter-model': ['dialog-warning-symbolic', 'Check OpenRouter model'],
+    'rate-limit': ['dialog-warning-symbolic', 'Rate limit reached'],
+    'custom-auth': ['dialog-password-symbolic', 'Check custom API key'],
+    'custom-config': ['dialog-warning-symbolic', 'Check endpoint settings'],
     network: ['network-offline-symbolic', 'Check connection'],
     service: ['dialog-warning-symbolic', 'Try again'],
 };
