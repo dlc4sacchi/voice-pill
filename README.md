@@ -79,3 +79,7 @@ The Shell UI uses GJS, St, and Clutter. The helper uses the Python standard libr
 The desktop tests use GNOME Shell, its extensions CLI, Python GTK 4 bindings, and an isolated PipeWire session with WirePlumber, PipeWire Pulse, and `pactl`. Recording the UI also requires the GStreamer PipeWire and x264 plugins and FFmpeg.
 
 Voice Pill’s Codex-authenticated transcription path was informed by [GPT Voice](https://github.com/entropyconquers/gpt-voice).
+
+## License
+
+[MIT](LICENSE)
